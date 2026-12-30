@@ -2,25 +2,26 @@
 
 Site estático responsivo para a Coleção Lounge.
 
-## Páginas
-- `index.html`: catálogo institucional e apresentação da coleção.
-- `vendas.html`: páginas comerciais dos produtos e formulário de orçamento.
-- `styles.css`: sistema visual responsivo.
-- `app.js`: navegação, seleção de produto e integração REST com Supabase.
-- `config.js`: configuração pública do projeto Supabase.
+## Páginas e integração
+- `index.html`: catálogo institucional e cartões vinculados a `public.products`.
+- `vendas.html`: páginas comerciais, fichas técnicas e formulário de orçamento.
+- `styles.css`: sistema visual responsivo e renderização de fotografias oficiais.
+- `app.js`: leitura pública de produtos e envio de leads ao Supabase REST API.
+- `config.js`: URL do projeto e chave publishable/anon (nunca usar service_role).
+- `../supabase/migrations/20261230_flushdecor_catalogue_and_sales.sql`: banco, RLS, permissões e bucket.
 
-## Produtos e dados publicados
+## Dados técnicos oficiais
 ### Cadeira São Paulo
-70 × 78 × 96 cm; altura do assento 40 cm; estrutura lateral em ferro chato polido com desenho vetor-flecha; nogueira curva; estofamento em couro preto.
+70 × 78 × 96 cm; altura do assento 40 cm; estrutura lateral em ferro chato espelhado no desenho vetor-flecha; encosto traseiro em nogueira curva; revestimento em couro preto.
 
 ### Cadeira Nordeste
-78 × 82 × 85 cm; altura do assento 42 cm; policarbonato transparente moldado 12 mm; lâmina estrutural em inox espelhado 6 mm; dois apoios frontais em inox e pé traseiro em madeira; espuma D33; inclinação 105°. A especificação comercial respeita o desenho corrigido: braço e meia-lua externa em policarbonato, lâmina inox na região central e madeira no apoio traseiro; sem parafusos aparentes.
+78 × 82 × 85 cm; altura do assento 42 cm; assento útil 62 × 56 cm; altura do braço 62 cm; base 74 cm; policarbonato maciço moldado 12 mm; lâmina estrutural inox espelhado 6 mm; espuma D33; inclinação 105°; três apoios, dois frontais em inox e coluna central traseira em madeira; sem parafusos aparentes.
 
-## Supabase
-Crie a tabela `public.sales_leads` com RLS habilitado e policy de INSERT para `anon` limitada às colunas necessárias. Não conceda SELECT público. Configure `supabaseUrl` e uma chave publishable/anon em `config.js`. Nunca exponha service_role.
+## Ativação Supabase
+A migration cria catálogo, leads e bucket público de imagens com políticas restritivas. A tabela de leads aceita INSERT anônimo, sem SELECT/UPDATE/DELETE. Para ativar, conectar um projeto dedicado FlushDecor, aplicar a migration e configurar `supabaseUrl` e `supabasePublishableKey` em `config.js`. Nunca utilizar chave `service_role` no navegador.
 
-## Imagens
-Os renders e páginas técnicas estão no PDF de origem anexado à conversa, mas os arquivos binários de imagem ainda não estão publicados nesta pasta. Os espaços gráficos do site são estudos de silhueta identificados como tal; substituir pelos renders/fotografias oficiais antes de anunciar a coleção como fotografia de produto.
+## Imagens oficiais
+O PDF original `Catálogo Mobiliário Contemporâneo A3 (1).pdf` foi localizado e contém imagens ambientais e pranchas técnicas dos dois produtos. As imagens foram extraídas e otimizadas em pacote separado para upload ao bucket `flushdecor-products`. Depois, preencher `hero_image_url` e `technical_image_url` nas linhas de `products`. A aplicação passa a exibi-las automaticamente. Não há fotografias genéricas apresentadas como produto real.
 
-## Hospedagem
-Render Static Site: root directory `site`, build command `echo "FlushDecor static site ready"`, publish path `.`.
+## Render
+Static Site: root directory `site`, build command `echo "FlushDecor static site ready"`, publish path `.`.
