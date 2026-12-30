@@ -4,6 +4,8 @@ Site estático responsivo da Coleção Lounge, publicado no Render e conectado a
 
 ## Páginas e integração
 - `index.html`: catálogo institucional e cartões ligados a `public.products`.
+- `catalogo.html`: publicação digital editorial com oito páginas A3 verticais, navegação por índice, anterior/próxima, teclado e modo tela cheia.
+- `catalogo.css` e `catalogo.js`: diagramação e navegação do catálogo digital.
 - `vendas.html`: páginas comerciais, fichas técnicas e formulário de orçamento.
 - `styles.css`: sistema visual responsivo e slots para fotografias oficiais.
 - `app.js`: leitura de produtos publicados e envio de leads ao Supabase REST API.
