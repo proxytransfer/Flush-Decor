@@ -96,7 +96,4 @@ on conflict (slug) do update set
 -- no anonymous upload/list/update/delete policies are created.
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('flushdecor-products','flushdecor-products',true,8388608,array['image/jpeg','image/png','image/webp'])
-on conflict (id) do update set
- public=true,
- file_size_limit=8388608,
- allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+on conflict (id) do nothing;
