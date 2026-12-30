@@ -16,7 +16,7 @@ Origem: PDF `Catálogo Mobiliário Contemporâneo A3 (1).pdf`, enviado pelo usu�
 ## Pacote
 
 - Arquivo: `FlushDecor_REV_0.3_Imagens_Oficiais.zip`
-- SHA-256: `6bfbacb879f8e0b2ce65d0eb72db522c957373c38d60d8c32d87777f6702e7b6`
+- SHA-256: `064887766919be3021f07fa1ef5a8fad8c782f9c57305b7949b26e31e8fb44f3`
 - Contém quatro originais extraídos e quatro versões WebP otimizadas.
 - Integridade do ZIP: verificação `unzip -t` concluída sem erros.
 
