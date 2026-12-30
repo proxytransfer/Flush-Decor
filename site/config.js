@@ -1,7 +1,8 @@
-/* Configure only with the Supabase project URL and publishable/anon key.
-   Never place a service_role or secret key in this public file. */
-window.FLUSHDECOR_CONFIG = window.FLUSHDECOR_CONFIG || {
+/* Public browser configuration. The publishable key is intended for frontend use.
+   Never put service_role or secret keys in this file. */
+window.FLUSHDECOR_CONFIG = Object.freeze({
   supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabasePublishableKey: "",
+  productsTable: "products",
   leadsTable: "sales_leads"
-};
+});
