@@ -28,14 +28,14 @@ Projeto: `wyujyiedmhzhiktewjsm` (organização Flush-Decor, região us-east-1).
 - Teste de INSERT sob role `anon` executado e removido; banco voltou a zero pedidos de teste.
 - Security checks do Supabase: sem findings de severidade warning ou superior.
 
-## Imagens oficiais — publicadas no catálogo
-As fotografias de ambiente das duas peças foram extraídas diretamente do PDF original enviado pelo usuário e versionadas no GitHub em `site/assets/images/`.
-- `cadeira-sao-paulo-ambiente.webp` — fotografia de ambiente da página 1.
-- `cadeira-nordeste-ambiente.webp` — fotografia de ambiente da página 4.
+## Imagens e pranchas — inventário REV 0.5
 
-Os campos `hero_image_url` dos dois produtos apontam para os caminhos estáticos do site. `site/app.js` aplica essas imagens nos cartões do catálogo e nas páginas comerciais, removendo os desenhos vetoriais provisórios. A imagem da Cadeira Nordeste também foi aplicada ao destaque principal. As pranchas técnicas das páginas 2 e 5 continuam no PDF-fonte e serão incorporadas como imagens secundárias numa atualização seguinte; `technical_image_url` permanece sem valor até essa inclusão.
+Arquivos atualmente versionados em `site/assets/images/`:
+- `cadeira-sao-paulo-ambiente.webp` — imagem de ambiente da Cadeira São Paulo usada nas páginas editoriais 2 e 3.
+- `cadeira-nordeste-prancha-tecnica.webp` — prancha visual da Cadeira Nordeste com perspectiva 3/4, vista lateral, vista traseira e detalhe construtivo. É o mesmo binário que estava incorretamente nomeado como `cadeira-nordeste-ambiente.webp`; o nome antigo foi preservado para compatibilidade.
 
-Os binários estão servidos pelo próprio Render a partir do repositório privado, sem depender de URLs raw públicas do GitHub ou de upload anônimo no Storage.
+A prancha Nordeste agora é exibida inteira, sem recorte, nas páginas 5 e 6. A página 4 da São Paulo recebeu um painel editorial com o conceito de estrutura em flecha e os materiais/dimensões disponíveis.
 
+**Pendência de origem, não mascarada:** as fotografias ambientais originais da Nordeste e a prancha técnica original da São Paulo constam no PDF-fonte de seis páginas, mas ainda não foram exportadas como arquivos de imagem independentes para este repositório. Não são substituídas por imagens geradas ou apresentadas como se já estivessem publicadas.
 ## Render
 Static Site: root directory `site`, build command `echo "FlushDecor static site ready"`, publish path `.`.
