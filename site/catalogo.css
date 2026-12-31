@@ -23,3 +23,8 @@
 .sp-tech-caption b{font-size:clamp(7px,.8vw,10px);letter-spacing:1.4px;color:#c6a15b}
 .sp-tech-caption span{font-size:clamp(7px,.8vw,10px);line-height:1.65;color:#e4e2dc}
 @media(max-width:760px){.sp-tech-caption{padding-top:6px;gap:4px}.sp-tech-caption b{font-size:5px}.sp-tech-caption span{font-size:5px;line-height:1.35}}
+
+/* REV 0.5 — manter a prancha Nordeste inteira, sem recortar as quatro vistas */
+.ne-photo .page-hero-image{object-fit:contain;background:#f4f0e7}
+.ne-photo:after{background:linear-gradient(90deg,#101a2be8 0%,#101a2bb8 35%,#101a2b08 72%)}
+.ne-detail-page .construction-image img{object-fit:contain;background:#f4f0e7}
